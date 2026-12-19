@@ -115,8 +115,10 @@ const ALT: Record<string, string[]> = {
     "Zwei gerillte Weihnachtsbäume in Grün und Creme, schräg von vorn",
     "Zwei gerillte Weihnachtsbäume in Grün und Creme, nah",
   ],
-  // Fotos zeigen die 3-AA-Ausführung in Schwarz
+  // Etsy-Titelbild (Cover = Foto 1), Schwarz/Weiß-Übersicht, dann echte Fotos (Alex 19.12.2026)
   "batteriebox-halter-3aa": [
+    "Batterie Box für Lichterkette: Halterung mit eingeschobener Batteriebox, Variante für Gardinenstange und für Fenster, mit austauschbarem Haken",
+    "Halterung in Schwarz und Weiß mit den austauschbaren Haken, an Gardinenstange und Fenster",
     "Batteriebox-Halterung hängt mit Clip an einer Gardinenstange am Fenster",
     "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
     "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
