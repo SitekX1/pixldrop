@@ -1,5 +1,6 @@
 {
   "crons": [
-    { "path": "/api/shop/cron/bereinigung", "schedule": "30 3 * * *" }
+    { "path": "/api/shop/cron/bereinigung", "schedule": "30 3 * * *" },
+    { "path": "/api/shop/cron/gesundheit", "schedule": "20 6 * * *" }
   ]
 }

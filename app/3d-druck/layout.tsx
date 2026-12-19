@@ -4,6 +4,7 @@ import "./weihnachten.css";
 import "./start.css";
 import { fontVariablen } from "./fonts";
 import { SHOP_SICHTBAR } from "@/lib/shop/config";
+import FehlerMelder from "@/components/shop/FehlerMelder";
 
 // Bis zum Livegang (SHOP_AKTIV=true und ENTWURF=false): nicht indexiert, nicht verlinkt (robots.ts sperrt /3d-druck zusätzlich).
 const LIVE = SHOP_SICHTBAR;
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
-  return <div className={fontVariablen}>{children}</div>;
+  return <div className={fontVariablen}><FehlerMelder />{children}</div>;
 }

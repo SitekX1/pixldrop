@@ -1,6 +1,9 @@
 "use client";
+import { useEffect } from "react";
+import { meldeShopFehler } from "@/components/shop/FehlerMelder";
 
-export default function ShopFehler({ reset }: { error: Error; reset: () => void }) {
+export default function ShopFehler({ error, reset }: { error: Error; reset: () => void }) {
+  useEffect(() => { meldeShopFehler("seitenfehler", `${error.name}: ${error.message}`); }, [error]);
   return (
     <div className="shop" style={{ minHeight: "60vh" }}>
       <div className="shop-wrap" style={{ paddingTop: 40 }}>
