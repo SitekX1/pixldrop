@@ -126,8 +126,10 @@ const ALT: Record<string, string[]> = {
     "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
     "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
   ],
-  // Echte Fotos vom gedruckten Halter (Alex 19.12.2026), Beige
+  // Titelbild (Cover = Foto 1), dann Farbauswahl (Etsy-Infobild, quadratisch aufgefuellt), dann echte Fotos vom gedruckten Halter in Beige (Alex 19.12.2026)
   "sirup-halter-6er": [
+    "Sirup-Halter für 6 Flaschen in Beige, bestückt mit sechs Sirup-Fläschchen",
+    "Farbauswahl des Sirup-Halters für 6 Flaschen in zehn Farben",
     "Stufenhalter in Beige mit sechs Sirup-Fläschchen auf einer Kaffeemaschine",
     "Stufenhalter mit sechs Fläschchen in der Hand gehalten, vor einer Lichterkette",
     "Stufenhalter mit zwei Fläschchen und vier freien Mulden auf der Kaffeemaschine",
