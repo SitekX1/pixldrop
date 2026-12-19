@@ -457,16 +457,6 @@ export const PRODUKTE: Produkt[] = [
     personalisierung: null, hinweise: BATTERIEBOX_HINWEISE,
   },
   {
-    slug: "batteriebox-halter-2aa",
-    name: "Lichterketten-Halterung für Batteriebox (2 × AA)",
-    kurz: "Hält die schmale 2-AA-Batteriebox deiner Lichterkette an Gardinenstange oder Fenster. Ohne Kleben und Bohren.",
-    beschreibung: "Nie wieder baumelnde Batteriebox: Die Halterung hängt die schmale Batteriebox deiner Lichterkette ordentlich an die Gardinenstange oder ans Fenster. Batteriebox in die Tasche schieben, sie rastet ein, Halterung einhängen, Kabel in den kleinen Haken legen, fertig. Du wählst die Befestigung: Stangenclip für Gardinenstangen (Ø ca. 16 bis 17 mm) oder Fensterhaken für einen Fensterfalz von 19 oder 23 mm, auf Wunsch beides. Jede Halterung wird bei mir gedruckt, in der Farbe deiner Wahl. Im Lieferumfang: 1 Tasche für die Batteriebox, 1 oder 2 Befestigungen je nach Auswahl und 1 Kabelhaken. Lichterkette und Batterien sind nicht enthalten. Diese Ausführung passt für Batterieboxen mit 2 × AA bis ca. 68 × 34 × 18 mm (Innenmaß der Tasche). Bitte miss dein Batteriefach vor der Bestellung nach, die Maße unterscheiden sich je nach Hersteller um einen Millimeter. Die Fotos zeigen die 3-AA-Ausführung, die 2-AA-Tasche ist schmaler.",
-    gruppe: "allgemein", kategorien: ["sonstiges"], form: "set", grundfarbe: "#1c1c1c",
-    preisCent: 549, masse: "79 × 47 × 23", material: MATERIAL, // 5,49 EUR wie auf Etsy; Maße aus dem STL, Gewicht GESCHÄTZT bis gewogen; 2-AA-Tasche vor Verkauf an echter Box nachmessen (Memory gardinenclip-lichterkette)
-    optionen: BATTERIEBOX_OPTIONEN,
-    personalisierung: null, hinweise: BATTERIEBOX_HINWEISE,
-  },
-  {
     slug: "sirup-halter-6er",
     name: "Halter für 6 Sirup-Fläschchen",
     kurz: "Stufenhalter für sechs kleine Sirup-Fläschchen (65 ml): übersichtlich, griffbereit, in der Farbe deiner Wahl.",
@@ -524,7 +514,6 @@ const ARTIKELNR: Record<string, string> = {
   "bubble-buchstabe": "PD-024",
   "wandbuchstaben": "PD-025",
   "batteriebox-halter-3aa": "PD-026",
-  "batteriebox-halter-2aa": "PD-027",
   "sirup-halter-6er": "PD-028",
 };
 export function artikelnummer(slug: string): string | null { return ARTIKELNR[slug] ?? null; }

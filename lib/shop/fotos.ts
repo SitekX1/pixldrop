@@ -121,11 +121,6 @@ const ALT: Record<string, string[]> = {
     "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
     "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
   ],
-  "batteriebox-halter-2aa": [
-    "Batteriebox-Halterung hängt mit Clip an einer Gardinenstange am Fenster",
-    "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
-    "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
-  ],
   // Titelbild (Cover = Foto 1), dann Farbauswahl (Etsy-Infobild, quadratisch aufgefuellt), dann echte Fotos vom gedruckten Halter in Beige (Alex 19.12.2026)
   "sirup-halter-6er": [
     "Sirup-Halter für 6 Flaschen in Beige, bestückt mit sechs Sirup-Fläschchen",
@@ -149,7 +144,6 @@ export const COVER: string[] = [
   "weihnachtsbaum",
   "deko-schale",
   "batteriebox-halter-3aa",
-  "batteriebox-halter-2aa",
   "sirup-halter-6er",
   "weihnachts-rentier",
   "weihnachtsengel",
@@ -172,7 +166,7 @@ export const COVER: string[] = [
 ];
 /** Zweites Cover im Design-Stil (Datei <slug>-design.webp) für die Ansicht außerhalb der Halloween-Kollektion ("Alle", "Sonstiges"). */
 /** Artikel, deren Titelbild schon Foto 1 der Galerie ist (dann kein zusätzliches Cover als erstes Galeriebild). */
-export const COVER_IST_FOTO1: string[] = ["wochentags-untersetzer-einzeln", "geister-set-klein", "kuerbis-klein-set", "batteriebox-halter-3aa", "batteriebox-halter-2aa", "sirup-halter-6er"];
+export const COVER_IST_FOTO1: string[] = ["wochentags-untersetzer-einzeln", "geister-set-klein", "kuerbis-klein-set", "batteriebox-halter-3aa", "sirup-halter-6er"];
 /** Ansicht-abhängiges Titelbild: In der Halloween-Ansicht zeigt ein Artikel mit Design-Cover nur sein Halloween-Bild (Cover = Foto 1, kein zweites Bild davor). */
 export const coverIstFoto1 = (slug: string, halloweenSicht: boolean): boolean => COVER_IST_FOTO1.includes(slug) || (halloweenSicht && COVER_DESIGN.includes(slug));
 export const COVER_DESIGN: string[] = ["kuerbis-teelichthalter"];

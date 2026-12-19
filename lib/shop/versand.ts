@@ -164,7 +164,6 @@ const ROH: Record<string, Roh> = {
   "deko-schale": { teile: [{ mm: [200, 101, 14], g: 61, anz: 1 }], briefFaehig: false, stueckJeMenge: 1 },
   // Neue Artikel 19.12.2026. Batteriebox-Halter: Maße aus dem STL (Tasche), Gramm GESCHÄTZT (Volumen Tasche+Clip+Haken, Füllung unbekannt) bis gewogen; alle Paketstufen kosten gleich. Sirup-Halter: 113 g laut Slicer (Alex), 161 x 88 x 54 mm.
   "batteriebox-halter-3aa": { teile: [{ mm: [88, 64, 23], g: 35, anz: 1 }], briefFaehig: false, stueckJeMenge: 1 },
-  "batteriebox-halter-2aa": { teile: [{ mm: [79, 47, 23], g: 28, anz: 1 }], briefFaehig: false, stueckJeMenge: 1 },
   "sirup-halter-6er": { teile: [{ mm: [161, 88, 54], g: 113, anz: 1 }], briefFaehig: false, stueckJeMenge: 1 },
   // Kugel: Durchmesser 90 mm, Höhe ca. 115 mm (Alex 04.11.).
   "weihnachtskugel": {
