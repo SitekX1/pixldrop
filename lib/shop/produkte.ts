@@ -84,6 +84,26 @@ export interface Produkt {
   entwurf?: boolean;
 }
 
+const BATTERIEBOX_OPTIONEN: Optionsgruppe[] = [
+  { id: "befestigung", label: "Befestigung", optionen: [
+    { id: "stange", label: "Gardinenstange (Clip)" },
+    { id: "fenster19", label: "Fenster, Falz 19 mm" },
+    { id: "fenster23", label: "Fenster, Falz 23 mm" },
+    { id: "stange-fenster19", label: "Stange + Fenster 19 mm", aufpreisCent: 100 }, // +1,00 EUR = Etsy-Vorschlag, Alex entscheidet noch
+    { id: "stange-fenster23", label: "Stange + Fenster 23 mm", aufpreisCent: 100 },
+  ] },
+  { id: "stangen-durchmesser", label: "Durchmesser der Gardinenstange (nur bei Stangenclip)", optional: true, optionen: [
+    { id: "d17", label: "ca. 16 bis 17 mm (Standard)" },
+    { id: "d20", label: "20 mm" },
+    { id: "d25", label: "25 mm" },
+  ] },
+];
+const BATTERIEBOX_HINWEISE = [
+  "Für den Innenbereich. Nicht für Kinder unter 3 Jahren (Kleinteile).",
+  "Das Material (PLA) wird in der prallen Sonne hinter Glas weich: nicht dauerhaft in die Sonne hängen.",
+  "Andere Stangendurchmesser (ca. 14 bis 30 mm) bitte vor der Bestellung über das Kontaktformular anfragen.",
+];
+
 const KEIN_SPIELZEUG = "Kein Spielzeug. Enthält Kleinteile bzw. kann zerbrechen: von Kleinkindern fernhalten.";
 /** Hitzehinweis je Material. */
 export function hitzeHinweis(material: string, untersetzer = false): string {
@@ -426,6 +446,36 @@ export const PRODUKTE: Produkt[] = [
     optionen: [{ id: "baumanzahl", label: "Menge", optionen: [{ id: "eins", label: "1 Baum" }, { id: "drei", label: "Set: 3 Bäume", aufpreisCent: 600 }] }],
     personalisierung: null, hinweise: [KEIN_SPIELZEUG],
   },
+  {
+    slug: "batteriebox-halter-3aa",
+    name: "Lichterketten-Halterung für Batteriebox (3 × AA)",
+    kurz: "Hält die Batteriebox deiner Lichterkette sauber an Gardinenstange oder Fenster. Ohne Kleben und Bohren.",
+    beschreibung: "Nie wieder baumelnde Batteriebox: Die Halterung hängt die Batteriebox deiner Lichterkette ordentlich an die Gardinenstange oder ans Fenster. Batteriebox in die Tasche schieben, sie rastet ein, Halterung einhängen, Kabel in den kleinen Haken legen, fertig. Du wählst die Befestigung: Stangenclip für Gardinenstangen (Ø ca. 16 bis 17 mm) oder Fensterhaken für einen Fensterfalz von 19 oder 23 mm, auf Wunsch beides. Jede Halterung wird bei mir gedruckt, in der Farbe deiner Wahl. Im Lieferumfang: 1 Tasche für die Batteriebox, 1 oder 2 Befestigungen je nach Auswahl und 1 Kabelhaken. Lichterkette und Batterien sind nicht enthalten. Diese Ausführung passt für Batterieboxen mit 3 × AA bis ca. 76 × 51 × 18 mm (Innenmaß der Tasche). Bitte miss dein Batteriefach vor der Bestellung nach, die Maße unterscheiden sich je nach Hersteller um einen Millimeter.",
+    gruppe: "allgemein", kategorien: ["sonstiges"], form: "set", grundfarbe: "#1c1c1c",
+    preisCent: 549, masse: "88 × 64 × 23", material: MATERIAL, // 5,49 EUR wie auf Etsy (Alex 19.12.2026); Maße = Tasche aussen; Gewicht GESCHÄTZT bis gewogen (versand.ts)
+    optionen: BATTERIEBOX_OPTIONEN,
+    personalisierung: null, hinweise: BATTERIEBOX_HINWEISE,
+  },
+  {
+    slug: "batteriebox-halter-2aa",
+    name: "Lichterketten-Halterung für Batteriebox (2 × AA)",
+    kurz: "Hält die schmale 2-AA-Batteriebox deiner Lichterkette an Gardinenstange oder Fenster. Ohne Kleben und Bohren.",
+    beschreibung: "Nie wieder baumelnde Batteriebox: Die Halterung hängt die schmale Batteriebox deiner Lichterkette ordentlich an die Gardinenstange oder ans Fenster. Batteriebox in die Tasche schieben, sie rastet ein, Halterung einhängen, Kabel in den kleinen Haken legen, fertig. Du wählst die Befestigung: Stangenclip für Gardinenstangen (Ø ca. 16 bis 17 mm) oder Fensterhaken für einen Fensterfalz von 19 oder 23 mm, auf Wunsch beides. Jede Halterung wird bei mir gedruckt, in der Farbe deiner Wahl. Im Lieferumfang: 1 Tasche für die Batteriebox, 1 oder 2 Befestigungen je nach Auswahl und 1 Kabelhaken. Lichterkette und Batterien sind nicht enthalten. Diese Ausführung passt für Batterieboxen mit 2 × AA bis ca. 68 × 34 × 18 mm (Innenmaß der Tasche). Bitte miss dein Batteriefach vor der Bestellung nach, die Maße unterscheiden sich je nach Hersteller um einen Millimeter. Die Fotos zeigen die 3-AA-Ausführung, die 2-AA-Tasche ist schmaler.",
+    gruppe: "allgemein", kategorien: ["sonstiges"], form: "set", grundfarbe: "#1c1c1c",
+    preisCent: 549, masse: "79 × 47 × 23", material: MATERIAL, // 5,49 EUR wie auf Etsy; Maße aus dem STL, Gewicht GESCHÄTZT bis gewogen; 2-AA-Tasche vor Verkauf an echter Box nachmessen (Memory gardinenclip-lichterkette)
+    optionen: BATTERIEBOX_OPTIONEN,
+    personalisierung: null, hinweise: BATTERIEBOX_HINWEISE,
+  },
+  {
+    slug: "sirup-halter-6er",
+    name: "Halter für 6 Sirup-Fläschchen",
+    kurz: "Stufenhalter für sechs kleine Sirup-Fläschchen (65 ml): übersichtlich, griffbereit, in der Farbe deiner Wahl.",
+    beschreibung: "Sechs Fläschchen, ein fester Platz: Der Stufenhalter hält sechs kleine Sirup-Fläschchen mit 65 ml in zwei Reihen, die hintere Reihe steht höher, sodass du alle Sorten auf einen Blick siehst und gut greifst. Die Mulden sind oval (44,4 × 33,9 mm), die Fläschchen stehen sicher und kippen nicht um. Mit geripptem Rand, in der Farbe deiner Wahl. Fläschchen nicht enthalten.",
+    gruppe: "allgemein", kategorien: ["sonstiges"], form: "set", grundfarbe: "#c2b29a",
+    preisCent: 1490, masse: "161 × 88 × 54", material: MATERIAL, // 14,90 EUR wie auf Etsy (Alex 19.12.2026), 113 g laut Slicer; Markenname bewusst nicht genannt
+    optionen: [],
+    personalisierung: null, hinweise: ["Nur zur Aufbewahrung von verschlossenen Fläschchen gedacht, nicht für Lebensmittel direkt. Nicht für Kinder unter 3 Jahren geeignet.", "Prüfe vor der Bestellung, ob deine Fläschchen unten oval ca. 44 × 34 mm messen."],
+  },
 ];
 
 const KATEGORIEN_BASIS: { id: "alle" | Kategorie; label: string }[] = [
@@ -473,6 +523,9 @@ const ARTIKELNR: Record<string, string> = {
   "weihnachtskugel-schneeflocke": "PD-023",
   "bubble-buchstabe": "PD-024",
   "wandbuchstaben": "PD-025",
+  "batteriebox-halter-3aa": "PD-026",
+  "batteriebox-halter-2aa": "PD-027",
+  "sirup-halter-6er": "PD-028",
 };
 export function artikelnummer(slug: string): string | null { return ARTIKELNR[slug] ?? null; }
 /** Teelichtfach (aus dem Modell gemessen): nur Artikel mit offenem Fach. */

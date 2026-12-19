@@ -115,6 +115,22 @@ const ALT: Record<string, string[]> = {
     "Zwei gerillte Weihnachtsbäume in Grün und Creme, schräg von vorn",
     "Zwei gerillte Weihnachtsbäume in Grün und Creme, nah",
   ],
+  // Fotos zeigen die 3-AA-Ausführung in Schwarz
+  "batteriebox-halter-3aa": [
+    "Batteriebox-Halterung hängt mit Clip an einer Gardinenstange am Fenster",
+    "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
+    "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
+  ],
+  "batteriebox-halter-2aa": [
+    "Batteriebox-Halterung hängt mit Clip an einer Gardinenstange am Fenster",
+    "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
+    "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
+  ],
+  // Renderings (Blender), noch keine Fotos vom gedruckten Teil
+  "sirup-halter-6er": [
+    "Stufenhalter für 6 Sirup-Fläschchen mit eingesetzten Fläschchen (Rendering)",
+    "Leerer Stufenhalter mit sechs ovalen Mulden und geripptem Rand (Rendering)",
+  ],
 };
 
 /** Dateinummern in Anzeigereihenfolge, wenn sie von 1, 2, 3 ... abweicht (Stiftebecher: Frontsicht leer 8, Seite 6, Draufsicht 7). */
@@ -128,6 +144,9 @@ export const COVER: string[] = [
   "bubble-buchstabe",
   "weihnachtsbaum",
   "deko-schale",
+  "batteriebox-halter-3aa",
+  "batteriebox-halter-2aa",
+  "sirup-halter-6er",
   "weihnachts-rentier",
   "weihnachtsengel",
   "weihnachtskugel",
@@ -149,7 +168,7 @@ export const COVER: string[] = [
 ];
 /** Zweites Cover im Design-Stil (Datei <slug>-design.webp) für die Ansicht außerhalb der Halloween-Kollektion ("Alle", "Sonstiges"). */
 /** Artikel, deren Titelbild schon Foto 1 der Galerie ist (dann kein zusätzliches Cover als erstes Galeriebild). */
-export const COVER_IST_FOTO1: string[] = ["wochentags-untersetzer-einzeln", "geister-set-klein", "kuerbis-klein-set"];
+export const COVER_IST_FOTO1: string[] = ["wochentags-untersetzer-einzeln", "geister-set-klein", "kuerbis-klein-set", "batteriebox-halter-3aa", "batteriebox-halter-2aa", "sirup-halter-6er"];
 /** Ansicht-abhängiges Titelbild: In der Halloween-Ansicht zeigt ein Artikel mit Design-Cover nur sein Halloween-Bild (Cover = Foto 1, kein zweites Bild davor). */
 export const coverIstFoto1 = (slug: string, halloweenSicht: boolean): boolean => COVER_IST_FOTO1.includes(slug) || (halloweenSicht && COVER_DESIGN.includes(slug));
 export const COVER_DESIGN: string[] = ["kuerbis-teelichthalter"];
