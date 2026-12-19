@@ -1279,3 +1279,12 @@ footer {
 /* Aktions-Banner (Alex' Bild) als eigener Streifen in der Startseiten-Kachel */
 img.spc-banner { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; aspect-ratio: 1600 / 535; border-radius: 12px; margin: 0 0 14px; }
 .spc-aktion-bild { display: block; width: calc(100% + 32px); max-width: none; height: auto; margin: -16px -16px 14px; border-radius: 24px 24px 0 0; }
+
+/* Aktionsbanner Startseite (components/ShopAktionsBanner.tsx) */
+.shop-aktion-start { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-decoration: none; color: inherit; background: linear-gradient(135deg, #2e1c0f, #4a2b12); border-color: #f0bb55; }
+.shop-aktion-start .sas-gross { flex: none; font-size: 28px; font-weight: 800; line-height: 1; color: #f0bb55; letter-spacing: -.02em; }
+.shop-aktion-start .sas-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: #fbf3e4; font-size: 13px; line-height: 1.35; }
+.shop-aktion-start .sas-text strong { font-size: 16px; }
+.shop-aktion-start .sas-code { letter-spacing: .05em; color: #f0bb55; }
+.shop-aktion-start .sas-pfeil { flex: none; margin-left: auto; font-weight: 700; color: #2e1c0f; background: #f0bb55; border-radius: 999px; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 520px) { .shop-aktion-start { flex-wrap: wrap; } .shop-aktion-start .sas-pfeil { margin-left: 0; } }

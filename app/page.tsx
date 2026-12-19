@@ -8,6 +8,7 @@ import SpotifyLinkButton from "@/components/SpotifyLinkButton";
 import { SHOP_SICHTBAR } from "@/lib/shop/config";
 import { istWeihnachtenVorschau } from "@/lib/shop/saison";
 import ShopPromoCard from "@/components/ShopPromoCard";
+import ShopAktionsBanner from "@/components/ShopAktionsBanner";
 import {
   TikTokIcon,
   InstagramIcon,
@@ -106,6 +107,7 @@ export default async function Home({
         <section className="bento">
           {/* 3D-Druck-Shop: ganz oben, erscheint erst, wenn der Shop öffentlich ist (NEXT_PUBLIC_SHOP_AKTIV=true, ENTWURF=false, OEFFENTLICH=true), ohne Codeänderung */}
           {/* Kachel auch im Vorschau-Deployment des Branches "weihnachten" (dort ist NEXT_PUBLIC_SHOP_OEFFENTLICH nicht gesetzt); Production-Logik unverändert */}
+          {(SHOP_SICHTBAR || istWeihnachtenVorschau()) && <ShopAktionsBanner />}
           {(SHOP_SICHTBAR || istWeihnachtenVorschau()) && <ShopPromoCard />}
 
           <div className="section-label">🎮 Minigame</div>

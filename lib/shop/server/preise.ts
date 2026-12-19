@@ -13,7 +13,7 @@ import {
 import { LINIENFARBE_HINWEIS, LINIENFARBE_KEY, TEXTFARBE_HINWEIS, TEXTFARBE_KEY, automatischeLinienfarbe, textfarbeErlaubt } from "../textfarbe";
 import { istVersandArt, versandOptionen, type VersandArt, type VersandPosition } from "../versand";
 import { WAND_SLUG, WAND_FARBEN, pruefeWandKonfiguration, wandFarbSperrId, wandZeilenPreise } from "../wand";
-import { AKTION_FEHLER, normalisiereCode, pruefeAktionscode, rabattiereCent } from "../aktion";
+import { AKTION_FEHLER, aktionGiltFuer, normalisiereCode, pruefeAktionscode, rabattiereCent } from "../aktion";
 
 export const MAX_MENGE = 20;
 export const MAX_POSITIONEN = 50; // Bubble-Buchstaben: jeder Buchstabe eine Position, ganze Namen
@@ -125,11 +125,11 @@ export function berechneWarenkorb(eingabe: unknown, ctx: Kontext, versandart?: u
   }
 
   // Aktionscode (optional): ein eingegebener, aber ungültiger Code lehnt die Bestellung ab, damit niemand ohne Rabatt zahlt, der ihn erwartet.
-  let aktion: { code: string; prozent: number } | null = null;
+  let aktion: { code: string; prozent: number; gilt: "alle" | "weihnachten" } | null = null;
   if (normalisiereCode(aktionscode) !== "") {
     const pr = pruefeAktionscode(aktionscode, ctx.jetzt);
     if (!pr.ok) return fehler("aktion_ungueltig", AKTION_FEHLER[pr.grund]);
-    aktion = { code: pr.aktion.code, prozent: pr.aktion.prozent };
+    aktion = { code: pr.aktion.code, prozent: pr.aktion.prozent, gilt: pr.aktion.gilt };
   }
   let rabatt = 0;
   const positionen: BerechnetePosition[] = [];
@@ -313,8 +313,8 @@ export function berechneWarenkorb(eingabe: unknown, ctx: Kontext, versandart?: u
     }
 
     const normal = einzelpreisCent(produkt, optIn) ?? produkt.preisCent;
-    const einzel = aktion && normal != null && produkt.gruppe === "weihnachten" ? rabattiereCent(normal, aktion.prozent) : normal;
-    if (aktion && normal != null && produkt.gruppe === "weihnachten") rabatt += (normal - einzel!) * menge;
+    const einzel = aktion && normal != null && aktionGiltFuer(aktion, produkt.gruppe) ? rabattiereCent(normal, aktion.prozent) : normal;
+    if (aktion && normal != null && aktionGiltFuer(aktion, produkt.gruppe)) rabatt += (normal - einzel!) * menge;
     summe += einzel * menge;
     versandPos.push({ slug: produkt.slug, menge, optionen: optIn });
     positionen.push({

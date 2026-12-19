@@ -11,12 +11,31 @@ export interface Aktion {
   bis: string;
   /** Text für die Anzeige im Warenkorb. */
   label: string;
+  /** Geltungsbereich: "alle" = jeder Artikel, sonst nur Artikel dieser Saison-Gruppe. */
+  gilt: "alle" | "weihnachten";
 }
 
 // Zeitraum: ab 06.11.2026 (Alex 05.11.), letzter Tag ursprünglich 19.11., auf Alex' Wunsch am 19.11. bis 30.11.2026 verlängert.
 export const AKTIONEN: Aktion[] = [
-  { code: "WEIHNACHTEN10", prozent: 10, von: "2026-11-06T00:00:00+01:00", bis: "2026-11-30T23:59:59+01:00", label: "Weihnachts-Aktion" },
+  { code: "WEIHNACHTEN10", prozent: 10, von: "2026-11-06T00:00:00+01:00", bis: "2026-11-30T23:59:59+01:00", label: "Weihnachts-Aktion", gilt: "weihnachten" },
+  // Winter-Aktion (Alex 19.12.2026): 10 % auf alle Artikel, Code im Warenkorb, bis einschließlich 31.01.2027.
+  { code: "WINTER10", prozent: 10, von: "2026-12-19T00:00:00+01:00", bis: "2027-01-31T23:59:59+01:00", label: "Winter-Aktion", gilt: "alle" },
 ];
+
+/** Gilt die Aktion für Artikel dieser Gruppe? */
+export const aktionGiltFuer = (a: Pick<Aktion, "gilt">, gruppe: string): boolean => a.gilt === "alle" || a.gilt === gruppe;
+/** Dasselbe über den Code (für Browser-Stand ohne vollständiges Aktionsobjekt). */
+export const codeGiltFuer = (code: string, gruppe: string): boolean => {
+  const a = AKTIONEN.find((x) => x.code === normalisiereCode(code));
+  return !!a && aktionGiltFuer(a, gruppe);
+};
+
+/** Aktion, die jetzt läuft (Vorschau-Deployments ignorieren den Starttermin), sonst null. */
+export function laufendeAktion(jetzt: Date = new Date()): Aktion | null {
+  const vorschau = typeof process !== "undefined" && process.env?.VERCEL_ENV === "preview";
+  const t = jetzt.getTime();
+  return AKTIONEN.find((a) => (vorschau || t >= Date.parse(a.von)) && t <= Date.parse(a.bis)) ?? null;
+}
 
 /** Datum als "06.11.2026" in deutscher Zeit (für Texte). */
 export const datumDe = (iso: string): string =>

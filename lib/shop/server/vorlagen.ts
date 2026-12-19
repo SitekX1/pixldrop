@@ -7,7 +7,7 @@ import "server-only";
 // Vorlage: D:\Apps\3D-Druck\shop\recht-texte\bestellbestaetigung-mail.md (Variante B).
 
 import { LIEFERZEIT_TEXT } from "../config";
-import { AKTIONEN } from "../aktion";
+import { AKTIONEN, aktionGiltFuer } from "../aktion";
 import { PRODUKTE } from "../produkte";
 import { AGB_TEXT } from "./agb-text";
 import { ANGEBOT_TEXTE } from "../angebot-texte";
@@ -158,13 +158,12 @@ export interface MailPosition {
  * Bestellung gespeichert (nur im Ereignisprotokoll), deshalb als Wenn-Satz und nur bei Weihnachtsartikeln, die im Aktionszeitraum bestellt wurden.
  */
 export function aktionsHinweis(b: Pick<MailBestellung, "positionen" | "erstellt_am">): string | null {
-  const a = AKTIONEN[0];
-  if (!a) return null;
   const t = b.erstellt_am ? Date.parse(b.erstellt_am) : Date.now();
-  if (!(t >= Date.parse(a.von) && t <= Date.parse(a.bis))) return null;
-  const namen = new Set(PRODUKTE.filter((p) => p.gruppe === "weihnachten").map((p) => p.name));
+  const a = AKTIONEN.find((x) => t >= Date.parse(x.von) && t <= Date.parse(x.bis));
+  if (!a) return null;
+  const namen = new Set(PRODUKTE.filter((p) => aktionGiltFuer(a, p.gruppe)).map((p) => p.name));
   if (!b.positionen.some((p) => namen.has(p.name))) return null;
-  return `Falls du den Aktionscode ${a.code} verwendet hast: Die Artikelpreise oben enthalten den Rabatt (−${a.prozent} % auf den Warenwert der Weihnachtsartikel, ohne Versand) bereits.`;
+  return `Falls du den Aktionscode ${a.code} verwendet hast: Die Artikelpreise oben enthalten den Rabatt (−${a.prozent} % auf den Warenwert${a.gilt === "alle" ? "" : " der Weihnachtsartikel"}, ohne Versand) bereits.`;
 }
 
 export interface MailBestellung {

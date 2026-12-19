@@ -485,3 +485,16 @@ test("Aktionscode: unbekannt, abgelaufen und noch nicht gültig lehnen ab, kein 
   assert.equal(ohne.wert.summeWarenCent, 2580);
   assert.equal(ohne.wert.aktion, undefined);
 });
+
+test("WINTER10: 10 % auf ALLE Artikel (Standard- und Weihnachtsartikel), Versand bleibt, nach 31.01.2027 abgelehnt", () => {
+  const im = ctx({ produkte: PRODUKTE, jetzt: new Date("2027-01-10T12:00:00+01:00") });
+  const kugel = { slug: "weihnachtskugel-schneeflocke", menge: 1, farbeId: "schwarz", optionen: { kugelanzahl: "eins" } };
+  const ohne = berechneRoh([kugel, pos()], im, "hermes", "");
+  const mit = berechneRoh([kugel, pos()], im, "hermes", "winter10");
+  assert.ok(ohne.ok && mit.ok);
+  assert.equal(mit.wert.positionen[0].einzelpreisCent, 441);
+  assert.equal(mit.wert.positionen[1].einzelpreisCent, 891); // 990 * 0,9: Standardartikel jetzt auch rabattiert
+  assert.equal(mit.wert.versandCent, ohne.wert.versandCent);
+  const spaet = berechneRoh([pos()], ctx({ jetzt: new Date("2027-02-01T00:30:00+01:00") }), "hermes", "WINTER10");
+  assert.equal(spaet.ok, false);
+});

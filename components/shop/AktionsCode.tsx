@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ladeAktionscode, speichereAktionscode } from "@/lib/shop/auswahl";
-import { AKTIONEN, datumDe } from "@/lib/shop/aktion";
+import { AKTIONEN, datumDe, laufendeAktion } from "@/lib/shop/aktion";
 
 // Aktionscode im Warenkorb: Prüfung über /api/shop/aktion (nur Vorschau), verbindlich rechnet der Server bei der Bestellung.
 export interface AktionStand { code: string; prozent: number; bis?: string }
@@ -32,14 +32,14 @@ export function useAktionscode() {
 export function AktionsCodeFeld({ stand }: { stand: ReturnType<typeof useAktionscode> }) {
   const [eingabe, setEingabe] = useState("");
   const { aktion, meldung, laedt, pruefe, loese } = stand;
-  const a = AKTIONEN[0];
+  const a = laufendeAktion() ?? AKTIONEN[AKTIONEN.length - 1];
   // Nach Aktionsende gibt es kein Feld mehr (der Server lehnt abgelaufene Codes ohnehin ab).
   if (!aktion && a && Date.now() > Date.parse(a.bis)) return null;
   if (aktion) {
     return (
       <div className="shop-field" role="status">
         <span className="shop-label">Aktionscode</span>
-        <p className="muted" style={{ margin: 0 }}>{aktion.code} eingelöst: {aktion.prozent} % auf Weihnachtsartikel (ohne Versand), bereits in den Artikelpreisen berücksichtigt.{aktion.bis ? ` Aktion gilt bis ${datumDe(aktion.bis)}.` : ""} <button type="button" className="shop-link" onClick={loese}>Entfernen</button></p>
+        <p className="muted" style={{ margin: 0 }}>{aktion.code} eingelöst: {aktion.prozent} % {AKTIONEN.find((x) => x.code === aktion.code)?.gilt === "alle" ? "auf alle Artikel" : "auf Weihnachtsartikel"} (ohne Versand), bereits in den Artikelpreisen berücksichtigt.{aktion.bis ? ` Aktion gilt bis ${datumDe(aktion.bis)}.` : ""} <button type="button" className="shop-link" onClick={loese}>Entfernen</button></p>
       </div>
     );
   }
@@ -50,7 +50,7 @@ export function AktionsCodeFeld({ stand }: { stand: ReturnType<typeof useAktions
         <input id="aktionscode" className="shop-input" value={eingabe} onChange={(e) => setEingabe(e.target.value)} autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-describedby={meldung ? "aktionscode-meldung" : undefined} />
         <button type="submit" className="shop-btn shop-btn--ghost shop-btn--small" disabled={laedt}>Einlösen</button>
       </div>
-      {a && <p className="muted" style={{ margin: 0 }}>Weihnachts-Aktion vom {datumDe(a.von)} bis {datumDe(a.bis)}: Mit dem Code {a.code} sparst du {a.prozent} % auf alle Weihnachtsartikel im Warenkorb, nicht auf die Versandkosten und nicht auf andere Artikel. Gilt nicht für Angebote nach Anfrage. Ein Code pro Bestellung.</p>}
+      {a && <p className="muted" style={{ margin: 0 }}>{a.label} vom {datumDe(a.von)} bis {datumDe(a.bis)}: Mit dem Code {a.code} sparst du {a.prozent} % auf {a.gilt === "alle" ? "alle Artikel" : "alle Weihnachtsartikel"} im Warenkorb, nicht auf die Versandkosten.{a.gilt === "alle" ? "" : " Nicht auf andere Artikel."} Gilt nicht für Angebote nach Anfrage. Ein Code pro Bestellung.</p>}
       {meldung && <p id="aktionscode-meldung" className="shop-cart-gesperrt" role="alert" style={{ margin: 0 }}>{meldung}</p>}
     </form>
   );

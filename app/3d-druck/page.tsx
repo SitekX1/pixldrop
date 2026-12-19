@@ -8,7 +8,7 @@ import StartKarte from "@/components/shop/StartKarte";
 import HeroIntro from "@/components/shop/HeroIntro";
 import { aktiveSaison, saisonModus } from "@/lib/shop/saison";
 import { sichtbareProdukte, type Produkt } from "@/lib/shop/produkte";
-import { AKTIONEN, datumDe } from "@/lib/shop/aktion";
+import { datumDe, laufendeAktion } from "@/lib/shop/aktion";
 import { BEREICH_NAME, TECHNIK_ANZEIGE, WAND_INSPIRATION, bereichFuer, type BereichId } from "@/lib/shop/bereiche";
 import { fotosFuer } from "@/lib/shop/fotos";
 import { formatPreis, TEXTE } from "@/lib/shop/config";
@@ -44,8 +44,8 @@ export default async function ShopUebersicht() {
   const bubblePreis = bubble ? `${bubble.optionen.some((g) => g.optionen.some((o) => (o.aufpreisCent ?? 0) > 0)) ? "ab " : ""}${formatPreis(bubble.preisCent)}` : "";
 
   // Aktion: Daten aus lib/shop/aktion.ts (nie hart kodieren), sichtbar solange sie läuft und Weihnachten verkauft wird.
-  const a = AKTIONEN[0];
-  const aktionLaeuft = weihnachten && modus === "sale" && !!a && Date.now() <= Date.parse(a.bis);
+  const a = laufendeAktion();
+  const aktionLaeuft = !!a && (a.gilt === "alle" || (weihnachten && modus === "sale"));
 
   const karte = (p: Produkt, i: number) => (
     <StartKarte key={p.slug} p={p} gesperrt={wunschtextPausiert && !!p.personalisierung} vorschau={modus === "preview"} erste={i === 0} />
@@ -113,13 +113,13 @@ export default async function ShopUebersicht() {
           <aside className="sx-aktion" aria-label={`${a.label}: ${a.prozent} % Rabatt`}>
             <div className="sx-aktion-tx">
               <p className="sx-eyebrow">Aktion bis {datumDe(a.bis)}</p>
-              <h2>{a.prozent} % auf Weihnachtsdeko</h2>
+              <h2>{a.prozent} % auf {a.gilt === "alle" ? "alle Artikel" : "Weihnachtsdeko"}</h2>
               <p className="sx-aktion-code">Code <strong>{a.code}</strong> im Warenkorb eingeben</p>
-              <p className="sx-aktion-klein">Gilt auf den Warenwert der Weihnachtsartikel, nicht auf Versandkosten und nicht auf andere Artikel. Zeitraum {datumDe(a.von)} bis {datumDe(a.bis)}.</p>
-              <a className="sx-btn sx-btn--hell" href="#weihnachten">Jetzt ansehen</a>
+              <p className="sx-aktion-klein">Gilt auf den Warenwert {a.gilt === "alle" ? "aller Artikel" : "der Weihnachtsartikel"}, nicht auf Versandkosten{a.gilt === "alle" ? "" : " und nicht auf andere Artikel"}. Zeitraum {datumDe(a.von)} bis {datumDe(a.bis)}.</p>
+              <a className="sx-btn sx-btn--hell" href={a.gilt === "alle" ? "#lieblinge" : "#weihnachten"}>Jetzt ansehen</a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="sx-aktion-bild" src={cover("weihnachtsbaum")} alt="" width={400} height={400} loading="lazy" decoding="async" />
+            <img className="sx-aktion-bild" src={cover(a.gilt === "alle" ? "bubble-buchstabe" : "weihnachtsbaum")} alt="" width={400} height={400} loading="lazy" decoding="async" />
           </aside>
         )}
 

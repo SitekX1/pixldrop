@@ -47,7 +47,7 @@ export default function ShopPromoCardWeihnachten({ modus }: { modus: "preview" |
       <p>
         {modus === "preview"
           ? "Teelichthalter, Deko und Kleinigkeiten, gerade frisch im Druck. Der Verkauf startet bald, stöbern kannst du schon."
-          : "Teelichthalter, Deko und Kleinigkeiten für den Advent, frisch gedruckt. Weihnachts-Aktion: 10 % auf alle Weihnachtsartikel mit dem Code WEIHNACHTEN10, 06.–30.11.2026."}
+          : aktionBanner ? `Teelichthalter, Deko und Kleinigkeiten für den Advent, frisch gedruckt. Weihnachts-Aktion: ${AKTIONEN[0].prozent} % auf alle Weihnachtsartikel mit dem Code ${AKTIONEN[0].code}, ${datumDe(AKTIONEN[0].von)} bis ${datumDe(AKTIONEN[0].bis)}.` : "Teelichthalter, Deko und Kleinigkeiten für den Advent, frisch gedruckt."}
       </p>
       <span className="pill-btn spc-btn">{t.kachelButton[modus]}</span>
     </TrackedLink>
