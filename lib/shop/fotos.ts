@@ -126,10 +126,12 @@ const ALT: Record<string, string[]> = {
     "Batteriebox einer Lichterkette steckt halb in der schwarzen Halterung mit Stangenclip und Kabelhaken",
     "Die Teile im Überblick: Tasche für die Batteriebox, Fensterhaken, Stangenclip und Kabelhaken",
   ],
-  // Renderings (Blender), noch keine Fotos vom gedruckten Teil
+  // Echte Fotos vom gedruckten Halter (Alex 19.12.2026), Beige
   "sirup-halter-6er": [
-    "Stufenhalter für 6 Sirup-Fläschchen mit eingesetzten Fläschchen (Rendering)",
-    "Leerer Stufenhalter mit sechs ovalen Mulden und geripptem Rand (Rendering)",
+    "Stufenhalter in Beige mit sechs Sirup-Fläschchen auf einer Kaffeemaschine",
+    "Stufenhalter mit sechs Fläschchen in der Hand gehalten, vor einer Lichterkette",
+    "Stufenhalter mit zwei Fläschchen und vier freien Mulden auf der Kaffeemaschine",
+    "Frisch gedruckter Stufenhalter mit einem Fläschchen auf dem Druckbett",
   ],
 };
 
