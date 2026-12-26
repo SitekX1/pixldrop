@@ -8,7 +8,7 @@ export default function Datenschutz() {
     <ShopShell>
       <div className="shop-wrap" style={{ maxWidth: 760 }}>
         <article className="shop-legal">
-      <h1 style={{ fontSize: "clamp(1.9rem, 8vw, 2.8rem)" }}>Datenschutzerklärung</h1>
+      <h1 style={{ fontSize: "clamp(1.4rem, 6vw, 2.6rem)" }}>Datenschutzerklärung</h1>
 
       <h2>1. Verantwortlicher</h2>
       <p>
