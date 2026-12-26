@@ -29,7 +29,7 @@ export default function KontaktForm() {
 
   if (status === "sent") {
     return (
-      <div className="gruss-form-done">
+      <div className="shop-alert" role="status">
         <h3>Angekommen! 📬</h3>
         <p>Danke für deine Nachricht — wir melden uns per E-Mail bei dir.</p>
       </div>
@@ -37,10 +37,8 @@ export default function KontaktForm() {
   }
 
   return (
-    <form className="gruss-form kontakt-form" onSubmit={handleSubmit}>
-      <label>
-        Dein Name
-        <input
+    <form className="kontakt-form" onSubmit={handleSubmit}>
+      <label className="shop-field">Dein Name<input className="shop-input"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -48,9 +46,7 @@ export default function KontaktForm() {
         />
       </label>
 
-      <label>
-        Deine E-Mail-Adresse
-        <input
+      <label className="shop-field">Deine E-Mail-Adresse<input className="shop-input"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -59,9 +55,7 @@ export default function KontaktForm() {
         />
       </label>
 
-      <label>
-        Deine Nachricht
-        <textarea
+      <label className="shop-field">Deine Nachricht<textarea className="shop-input"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
@@ -69,21 +63,21 @@ export default function KontaktForm() {
         />
       </label>
 
-      <p className="gruss-hinweis" style={{ fontSize: "0.875rem", margin: 0 }}>
+      <p className="muted" style={{ fontSize: "0.875rem", margin: 0 }}>
         Hinweise zur Verarbeitung deiner Angaben findest du in der{" "}
         <Link href="/datenschutz#kontaktformular">Datenschutzerklärung, Abschnitt 5</Link>.
       </p>
 
       <button
         type="submit"
-        className="pill-btn gruss-submit"
+        className="shop-btn"
         disabled={status === "sending"}
       >
         {status === "sending" ? "Wird gesendet…" : "Nachricht senden"}
       </button>
 
       {status === "error" && (
-        <p className="gruss-error">
+        <p className="shop-alert" role="alert">
           Hat leider nicht geklappt — schreib uns in der Zwischenzeit gern direkt an{" "}
           <a href="mailto:as@sitekx.de">as@sitekx.de</a>.
         </p>

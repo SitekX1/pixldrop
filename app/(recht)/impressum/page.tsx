@@ -1,16 +1,14 @@
-import Link from "next/link";
-import LegalFooter from "@/components/LegalFooter";
+import ShopShell from "@/components/shop/ShopShell";
 import KontaktForm from "@/components/KontaktForm";
 
 export const metadata = { title: "Impressum — PixlDrop" };
 
 export default function Impressum() {
   return (
-    <div className="legal-page">
-      <Link href="/" className="back">
-        ← Zurück
-      </Link>
-      <h1>Impressum</h1>
+    <ShopShell>
+      <div className="shop-wrap" style={{ maxWidth: 760 }}>
+        <article className="shop-legal">
+      <h1 style={{ fontSize: "clamp(1.9rem, 8vw, 2.8rem)" }}>Impressum</h1>
 
       <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz):</p>
       <p>
@@ -59,7 +57,8 @@ export default function Impressum() {
         Betreiber der Seiten verantwortlich.
       </p>
 
-      <LegalFooter />
-    </div>
+        </article>
+      </div>
+    </ShopShell>
   );
 }

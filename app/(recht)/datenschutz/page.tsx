@@ -1,15 +1,14 @@
 import Link from "next/link";
-import LegalFooter from "@/components/LegalFooter";
+import ShopShell from "@/components/shop/ShopShell";
 
 export const metadata = { title: "Datenschutz — PixlDrop" };
 
 export default function Datenschutz() {
   return (
-    <div className="legal-page">
-      <Link href="/" className="back">
-        ← Zurück
-      </Link>
-      <h1>Datenschutzerklärung</h1>
+    <ShopShell>
+      <div className="shop-wrap" style={{ maxWidth: 760 }}>
+        <article className="shop-legal">
+      <h1 style={{ fontSize: "clamp(1.9rem, 8vw, 2.8rem)" }}>Datenschutzerklärung</h1>
 
       <h2>1. Verantwortlicher</h2>
       <p>
@@ -340,7 +339,8 @@ export default function Datenschutz() {
         eingesetzt.
       </p>
 
-      <LegalFooter />
-    </div>
+        </article>
+      </div>
+    </ShopShell>
   );
 }
