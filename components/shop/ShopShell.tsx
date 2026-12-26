@@ -8,7 +8,7 @@ import HalloweenHintergrund from "./HalloweenHintergrund";
 import HalloweenDunkel from "./HalloweenDunkel";
 import ShopBesuch from "./ShopBesuch";
 
-// Shell: Kopf (Zurück-Link: Shop-Startseite → PixlDrop, alle anderen Seiten → Shop), Inhalt, Fuß. Theme ("halloween") per data-theme am Wrapper (Token-Austausch).
+// Shell: Kopf (Zurück-Link: Shop-Startseite ohne Zurück-Link, alle anderen Seiten → Shop), Inhalt, Fuß. Theme ("halloween") per data-theme am Wrapper (Token-Austausch).
 export default function ShopShell({
   children, theme, saison, banner, zurueck = "shop", ton = "papier", look = "modern", nav,
 }: { children: React.ReactNode; theme?: "halloween"; saison?: "halloween-dark" | "weihnachten"; banner?: React.ReactNode; zurueck?: "shop" | "pixldrop"; ton?: "nacht" | "papier"; look?: "modern"; nav?: React.ReactNode }) {
@@ -57,7 +57,7 @@ export default function ShopShell({
               <span className="wn-marke-name" translate="no">{SHOP_NAME}</span>
               <span className="wn-marke-sub" aria-hidden="true">3D-Druck</span>
             </Link>
-          ) : zurueck === "pixldrop" ? <a href="/">← PixlDrop</a> : <Link href="/3d-druck">← 3D-Druck-Shop</Link>}
+          ) : zurueck === "pixldrop" ? <span /> : <Link href="/3d-druck">← 3D-Druck-Shop</Link>}
           <span className="shop-head-r">
             <Link className="shop-widerruf-btn" href="/3d-druck/widerruf#widerrufsfunktion">Vertrag widerrufen</Link>
             <WarenkorbLink />

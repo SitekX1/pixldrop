@@ -2,13 +2,12 @@
 const nextConfig = {
   // Verrät sonst unnötig den verwendeten Stack.
   poweredByHeader: false,
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "i.scdn.co" },
-    ],
-  },
   // Kurze Links fuer Profile (Bio): zaehlen die Herkunft, ohne "?" im sichtbaren Link.
   // Profil-Links fuehren in die Gesamtuebersicht (Standardartikel zuerst, Weihnachts-Kollektion darunter und als Kachel).
+  // Startseite = Shop (URL bleibt pixldrop.de, Inhalt von /3d-druck).
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/3d-druck" }], afterFiles: [], fallback: [] };
+  },
   async redirects() {
     return [
       { source: "/tiktok", destination: "/3d-druck?quelle=tiktok", permanent: false },
@@ -25,7 +24,7 @@ const nextConfig = {
           // fremden iframe eingebettet und für Clickjacking missbraucht wird.
           // Bewusst nur frame-ancestors statt einer vollständigen CSP —
           // eine strenge default-src/script-src-Policy würde die eingebetteten
-          // Spotify-Player und Next.js' eigene Inline-Skripte brechen.
+          // Next.js' eigene Inline-Skripte brechen.
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-Content-Type-Options", value: "nosniff" },

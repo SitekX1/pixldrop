@@ -53,15 +53,10 @@ export default function Impressum() {
       </p>
       <p>
         <strong>Haftung für Links:</strong> Diese Website enthält Links zu externen Websites
-        Dritter (u. a. Spotify, TikTok, Instagram, YouTube, aicut.pro), auf deren Inhalte wir
+        Dritter (u. a. TikTok, Instagram, Etsy), auf deren Inhalte wir
         keinen Einfluss haben. Für diese fremden Inhalte können wir daher keine Gewähr
         übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder
         Betreiber der Seiten verantwortlich.
-      </p>
-      <p>
-        Einige der auf dieser Seite verlinkten Angebote sind Affiliate-Links (z. B. zu
-        aicut.pro). Bei einer Registrierung oder einem Kauf über diesen Link können wir eine
-        Provision erhalten, ohne dass für dich dadurch zusätzliche Kosten entstehen.
       </p>
 
       <LegalFooter />

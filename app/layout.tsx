@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PixlDrop — Eddie's Welt",
+  title: "PixlDrop — 3D-Druck-Shop",
   description:
-    "PixlDrop: CGI-Tiere mit zu vielen Gefühlen. 100% digital, 0% echt, trotzdem mit Herz. Musik, Videos & mehr von PixlDrop.",
+    "Untersetzer, Deko und Individuelles aus dem 3D-Drucker. PixlDrop 3D-Druck-Shop.",
   metadataBase: new URL("https://pixldrop.de"),
   openGraph: {
-    title: "PixlDrop — Eddie's Welt",
+    title: "PixlDrop — 3D-Druck-Shop",
     description:
-      "CGI-Tiere mit zu vielen Gefühlen. 100% digital, 0% echt, trotzdem mit Herz.",
+      "Untersetzer, Deko und Individuelles aus dem 3D-Drucker.",
     url: "https://pixldrop.de",
     siteName: "PixlDrop",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PixlDrop — Eddie's Welt",
+    title: "PixlDrop — 3D-Druck-Shop",
     description:
-      "CGI-Tiere mit zu vielen Gefühlen. 100% digital, 0% echt, trotzdem mit Herz.",
+      "Untersetzer, Deko und Individuelles aus dem 3D-Drucker.",
     images: ["/og-image.png"],
   },
 };
