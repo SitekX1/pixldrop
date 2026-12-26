@@ -136,19 +136,3 @@ export function htmlKontakt(name: string, email: string, nachricht: string): str
     fussnote: "Antworten geht direkt per Reply an den Absender.",
   });
 }
-
-export function htmlGrussAnfrage(f: { anlass: string; variante: string; textart: string; name: string; kontakt: string; nachricht: string }): string {
-  return alexMailHtml({
-    titel: "Neue Grußvideo-Anfrage",
-    vorschau: `Neue Grußvideo-Anfrage über pixldrop.de (${f.anlass})`,
-    lead: "Neue Grußvideo-Anfrage über pixldrop.de.",
-    zeilen: [
-      { label: "Anlass", wert: f.anlass },
-      { label: "Variante", wert: f.variante },
-      { label: "Textart", wert: f.textart },
-      { label: "Name", wert: f.name },
-      { label: "Kontakt", wert: f.kontakt },
-      { label: "Nachricht", wert: f.nachricht },
-    ],
-  });
-}

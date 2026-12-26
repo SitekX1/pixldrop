@@ -15,7 +15,7 @@ const MAX_LENGTHS: Record<string, number> = {
   message: 2000,
 };
 
-// Gleiches einfaches In-Memory-Drosselmuster wie /api/gruss-notify — kein
+// Einfaches In-Memory-Drosselmuster — kein
 // vollwertiges Rate-Limiting über mehrere Serverless-Instanzen hinweg, bremst
 // aber triviales Dauerfeuer spürbar aus.
 const WINDOW_MS = 60_000;

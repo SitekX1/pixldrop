@@ -44,36 +44,6 @@ button {
   font-family: inherit;
 }
 
-/* Sits fixed to the viewport, sized and positioned to land exactly behind
-   .header-logo at scroll position 0 (same width, same top offset as
-   .page's padding-top). Because .header-logo scrolls away with normal
-   page content while this stays fixed, the ghost logo only becomes
-   visible once the user scrolls past the hero. */
-.bg-logo {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(84vw, 380px);
-  height: auto;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-}
-
-.bg-logo.is-visible {
-  opacity: 0.16;
-}
-
-@media (min-width: 900px) {
-  .bg-logo {
-    top: 20px;
-    width: min(34vw, 460px);
-  }
-}
-
 .page {
   position: relative;
   z-index: 1;
@@ -105,176 +75,10 @@ button {
   margin: 0;
 }
 
-.header-logo-wrap {
-  position: relative;
-  z-index: 1;
-  width: min(80vw, 380px);
-  margin: 0 auto;
-}
-
-@media (min-width: 900px) {
-  .header-logo-wrap {
-    width: min(32vw, 460px);
-  }
-}
-
-.header-logo {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.header-logo-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 1;
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-}
-
-.header-logo-video.is-hidden {
-  opacity: 0;
-}
-
-/* The video ends noticeably more zoomed-in on Eddie than the full logo
-   graphic (which also has to fit the wordmark below him), so a plain
-   opacity crossfade at a fixed size read as a jarring size jump. Scaling
-   the incoming logo down from roughly the video's zoom level to 100% at
-   the same time as the fade reframes that as an intentional "zoom out to
-   reveal the full logo" instead. */
-.header-logo-static {
-  opacity: 0;
-  transform: scale(1.45);
-  transform-origin: 50% 30%;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.header-logo-static.is-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Off-screen source for the canvas chroma-key in ChromaKeyVideo.tsx — kept
-   in the layout (not display:none) so browsers keep decoding/rendering its
-   frames. Sized normally but pushed off-canvas rather than shrunk to 1x1px,
-   since a 1x1 invisible <video>/<img> is the classic tracking-pixel shape
-   some ad-blockers or privacy extensions specifically look for and block. */
-.header-logo-source-video {
-  position: absolute;
-  top: 0;
-  left: -9999px;
-  width: 480px;
-  height: 480px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Eddie cameos that appear while the linked section (game card / footer)
-   is in view — see EddieCameo.tsx. Below 1300px there's no side margin
-   next to .page to pin a fixed edge-cameo in without covering content, so
-   on phone/tablet it instead overlays a corner of its own section (the
-   game card has position:relative + overflow:hidden via .card, and
-   footer is already position:relative) — small enough to sit inside the
-   card without touching the promo image's own corner or the CTA button
-   below it. From 1300px up it switches to the original fixed-viewport-
-   edge placement with a slide-in. */
-.eddie-cameo {
-  position: absolute;
-  top: 8px;
-  width: 92px;
-  z-index: 5;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-
-.eddie-cameo-right {
-  right: 8px;
-}
-
-.eddie-cameo-left {
-  left: 8px;
-  transform: scaleX(-1);
-}
-
-.eddie-cameo.is-visible {
-  opacity: 1;
-}
-
-@media (min-width: 1300px) {
-  .eddie-cameo {
-    position: fixed;
-    top: 50%;
-    width: 190px;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-
-  .eddie-cameo-right {
-    right: 16px;
-    transform: translateY(-50%) translateX(50px);
-  }
-
-  .eddie-cameo-right.is-visible {
-    transform: translateY(-50%) translateX(0);
-  }
-
-  .eddie-cameo-left {
-    left: 16px;
-    transform: translateY(-50%) translateX(-50px) scaleX(-1);
-  }
-
-  .eddie-cameo-left.is-visible {
-    transform: translateY(-50%) translateX(0) scaleX(-1);
-  }
-}
-
-.eddie-cameo-canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .tagline {
   color: var(--text-muted);
   font-size: 0.95rem;
   margin: 6px 0 0;
-}
-
-.stats-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.stat-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 16px 14px;
-  text-align: center;
-  box-shadow: var(--shadow-card);
-}
-
-.stat-value {
-  font-size: 1.6rem;
-  font-weight: 800;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  line-height: 1.1;
-}
-
-.stat-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: 4px;
 }
 
 .trust-note {
@@ -282,35 +86,6 @@ button {
   font-size: 0.85rem;
   color: var(--text-muted);
   margin: 10px 0 16px;
-}
-
-.social-row {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 8px;
-}
-
-.social-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.social-icon:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.social-icon svg {
-  width: 100%;
-  height: 100%;
 }
 
 .scroll-hint {
@@ -361,111 +136,6 @@ button {
 .card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
-}
-
-.card-wide {
-  grid-column: 1 / -1;
-}
-
-.card-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: 24px;
-  padding: 1px;
-  background: var(--gradient);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.song-cover {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 10px;
-  background: var(--navy-dark);
-}
-
-.song-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.song-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin: 0 0 8px;
-}
-
-/* Own full-width row inside .bento with a fixed 2-column layout of its own
-   (2 per row even on phone, honeycrew-style) - independent of .bento's
-   1-col-on-mobile/2-col-on-desktop breakpoint used by the other cards. */
-.song-grid {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-/* Spotify's compact iframe needs real width for its controls to render
-   without internal horizontal scrolling - a half-width mobile column is too
-   narrow. Once a card's player is loaded, it takes the full row instead. */
-.song-card-expanded {
-  grid-column: 1 / -1;
-  order: -1;
-}
-
-.spotify-embed {
-  width: 100%;
-}
-
-.spotify-embed iframe {
-  border-radius: 12px;
-  display: block;
-}
-
-.spotify-placeholder {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  background: var(--navy-dark);
-  border: none;
-  border-radius: 12px;
-  padding: 14px;
-  cursor: pointer;
-  text-align: left;
-  transition: filter 0.15s ease;
-}
-
-.spotify-placeholder:hover {
-  filter: brightness(1.15);
-}
-
-.spotify-placeholder-icon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-
-.spotify-placeholder-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.spotify-placeholder-text small {
-  color: #d4c4a8;
-  font-weight: 400;
-  font-size: 0.72rem;
 }
 
 .modal-overlay {
@@ -530,24 +200,6 @@ button {
   justify-content: center;
 }
 
-.spotify-artist-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.spotify-artist-card .label {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.spotify-artist-card .sub {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  margin-top: 2px;
-}
-
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -561,38 +213,6 @@ button {
   white-space: nowrap;
 }
 
-.aicut-card {
-  grid-column: 1 / -1;
-  background: var(--navy-dark);
-  color: #fff;
-  border: none;
-}
-
-.aicut-card .eyebrow-small {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cyan-light);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.aicut-card h3 {
-  margin: 0 0 6px;
-  font-size: 1.15rem;
-}
-
-.aicut-card p {
-  margin: 0 0 14px;
-  color: #e0d3c0;
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-
-.aicut-card .pill-btn {
-  background: linear-gradient(135deg, var(--cyan), var(--violet-light));
-}
-
 .section-label {
   grid-column: 1 / -1;
   font-size: 0.75rem;
@@ -601,48 +221,6 @@ button {
   color: var(--text-muted);
   font-weight: 700;
   margin: 6px 2px -6px;
-}
-
-.pixlgame-card {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, #2b1a0f, #4a2c1a);
-  color: #fff;
-  border: none;
-}
-
-.pixlgame-card .eyebrow-small {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #ffcf8a;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.pixlgame-card h3 {
-  margin: 0 0 6px;
-  font-size: 1.15rem;
-}
-
-.pixlgame-card p {
-  margin: 0 0 14px;
-  color: #e8d8c8;
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-
-.pixlgame-card .pill-btn {
-  background: linear-gradient(135deg, #ffb347, #e0433c);
-}
-
-/* Bündig bis an den Kartenrand (Karte hat overflow:hidden + border-radius,
-   das rundet die oberen Ecken des Bilds automatisch mit ab) — die negativen
-   Margins heben nur das 16px-Innenpadding der .card für dieses eine Kind auf. */
-.promo-card-img {
-  display: block;
-  width: calc(100% + 32px);
-  margin: -16px -16px 14px;
-  object-fit: cover;
 }
 
 footer {
@@ -663,21 +241,6 @@ footer {
 
 .footer-links a:hover {
   color: var(--navy);
-}
-
-.powered-by {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.powered-by .sitek {
-  color: var(--sitekx-grey);
-  font-weight: 600;
-}
-
-.powered-by .x {
-  color: var(--sitekx-orange);
-  font-weight: 800;
 }
 
 .legal-page {
@@ -737,41 +300,68 @@ footer {
   }
 }
 
-.gruss-page {
-  padding-top: 40px;
+@keyframes story-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
+@keyframes shop-neu-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes spc-fall { from { transform: translate(0, -10%); } 50% { transform: translate(8px, 520%); } to { transform: translate(-4px, 1050%); } }
 
-.gruss-hero {
-  text-align: center;
-  max-width: 560px;
-  margin: 0 auto 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+/* Weihnachtliches Coming-soon-Siegel (Schleifenband, Cranberry + Gold), geteilt von Startseiten-Kachel und Shop-Kachel */
+.wn-siegel-wrap { position: absolute; z-index: 6; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); transform: rotate(-3deg); pointer-events: none; }
+.wn-siegel {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em; overflow: hidden; isolation: isolate;
+  padding: 0.5em 1.5em 0.55em; font-family: var(--wn-serif, "Fraunces", Georgia, serif); font-style: italic; font-weight: 600;
+  font-size: clamp(16px, 5.2cqw, 28px); line-height: 1.1; color: #fff4e0; background: #f0bb55; white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%);
 }
-
-.gruss-logo {
-  width: min(55vw, 240px);
-  height: auto;
+.wn-siegel::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: #a3202a; clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%); }
+.wn-siegel-stern { flex: none; width: 0.7em; height: 0.7em; color: #f0bb55; }
+.wn-siegel-text { text-shadow: 0 1px 0 rgba(60, 0, 8, 0.5); }
+.wn-siegel::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 244, 214, 0) 0%, rgba(255, 244, 214, 0.55) 50%, rgba(255, 244, 214, 0) 100%);
+  transform: translateX(-130%) skewX(-18deg); animation: wn-glanz 5s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite;
 }
-
-.gruss-hero .eyebrow-small {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--violet);
-  font-weight: 700;
-  margin: 0;
+@keyframes wn-glanz { 0% { transform: translateX(-130%) skewX(-18deg); } 30%, 100% { transform: translateX(330%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .wn-siegel::after { animation: none; opacity: 0; } }
+@keyframes spc-bokeh { from { opacity: 0.4; transform: translateY(0); } to { opacity: 0.7; transform: translateY(6px); } }
+@keyframes spc-glow { from { opacity: 0.6; transform: scale(0.96); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes spc-fall { from { transform: translate(0, -10%); } 50% { transform: translate(8px, 520%); } to { transform: translate(-4px, 1050%); } }
+/* Weihnachtliches Coming-soon-Siegel (Schleifenband, Cranberry + Gold) */
+.wn-siegel-wrap { position: absolute; z-index: 6; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); transform: rotate(-3deg); pointer-events: none; }
+.wn-siegel {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em; overflow: hidden; isolation: isolate;
+  padding: 0.5em 1.5em 0.55em; font-family: Georgia, serif; font-style: italic; font-weight: 600;
+  font-size: clamp(10px, 3.2cqw, 24px); line-height: 1.1; color: #fff4e0; background: #f0bb55; white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%);
 }
+.wn-siegel::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: #a3202a; clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%); }
+.wn-siegel-stern { flex: none; width: 0.7em; height: 0.7em; color: #f0bb55; }
+.wn-siegel-text { text-shadow: 0 1px 0 rgba(60, 0, 8, 0.5); }
+.wn-siegel::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 244, 214, 0) 0%, rgba(255, 244, 214, 0.55) 50%, rgba(255, 244, 214, 0) 100%);
+  transform: translateX(-130%) skewX(-18deg); animation: wn-glanz 5s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite;
+}
+@keyframes wn-glanz { 0% { transform: translateX(-130%) skewX(-18deg); } 30%, 100% { transform: translateX(330%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .wn-siegel::after { animation: none; opacity: 0; } }
 
-.gruss-hero h1 {
-  font-size: 1.9rem;
-  margin: 0;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Kontaktformular (Impressum) + Hero-Video */
+/* Off-screen source for the canvas chroma-key in ChromaKeyVideo.tsx — kept
+   in the layout (not display:none) so browsers keep decoding/rendering its
+   frames. Sized normally but pushed off-canvas rather than shrunk to 1x1px,
+   since a 1x1 invisible <video>/<img> is the classic tracking-pixel shape
+   some ad-blockers or privacy extensions specifically look for and block. */
+.header-logo-source-video {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  width: 480px;
+  height: 480px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .gruss-sub {
@@ -779,182 +369,6 @@ footer {
   font-size: 0.95rem;
   line-height: 1.55;
   margin: 0;
-}
-
-.gruss-price {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-}
-
-.gruss-price-value {
-  font-size: 1.4rem;
-  font-weight: 800;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gruss-price-note {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.gruss-price-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.gruss-price-list li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 0.92rem;
-  color: var(--text);
-}
-
-.gruss-price-list strong {
-  font-weight: 800;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  white-space: nowrap;
-}
-
-.gruss-examples {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  margin-bottom: 32px;
-}
-
-@media (min-width: 640px) {
-  .gruss-examples {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.gruss-example-card .eyebrow-small {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--violet);
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.gruss-example-card h3 {
-  margin: 0 0 6px;
-  font-size: 1rem;
-}
-
-.gruss-example-card p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1.4;
-}
-
-.gruss-example-video {
-  display: block;
-  width: calc(100% + 32px);
-  margin: -16px -16px 12px;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  background: var(--navy-dark);
-}
-
-.gruss-how-section {
-  margin: 0 0 40px;
-}
-
-.gruss-section-title {
-  font-size: 1.15rem;
-  margin: 0 0 16px;
-  text-align: center;
-}
-
-.gruss-how-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-@media (min-width: 640px) {
-  .gruss-how-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.gruss-how-card {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.gruss-how-num {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--gradient);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 4px;
-}
-
-.gruss-how-card h3 {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.gruss-how-card p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.gruss-how-note {
-  margin: 18px 0 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-align: center;
-  font-style: italic;
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.gruss-form-section {
-  max-width: 480px;
-  margin: 0 auto;
-}
-
-.gruss-form-card h2 {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
-}
-
-.gruss-form-intro {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin: 0 0 18px;
 }
 
 .gruss-form {
@@ -993,75 +407,9 @@ footer {
   outline-offset: 1px;
 }
 
-.gruss-field-note {
-  margin: -6px 0 0;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-.gruss-textmode-fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border: none;
-  padding: 0;
-  margin: 0;
-}
-
-.gruss-radio-label {
-  flex-direction: row !important;
-  align-items: flex-start;
-  gap: 10px !important;
-  font-size: 0.85rem !important;
-  font-weight: 400 !important;
-  color: var(--text);
-  line-height: 1.4;
-}
-
-.gruss-radio-label input[type="radio"] {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  accent-color: var(--violet);
-}
-
 .gruss-form select:disabled {
   opacity: 0.7;
   cursor: default;
-}
-
-.gruss-checkbox-label {
-  flex-direction: row !important;
-  align-items: flex-start;
-  gap: 10px !important;
-  font-size: 0.78rem !important;
-  font-weight: 400 !important;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-.gruss-checkbox-label input[type="checkbox"] {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 1px;
-  accent-color: var(--violet);
-}
-
-.gruss-legal-note {
-  max-width: 480px;
-  margin: 0 auto 32px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-
-.gruss-legal-note strong {
-  color: var(--text);
 }
 
 .gruss-submit {
@@ -1097,194 +445,3 @@ footer {
   color: var(--text-muted);
   font-size: 0.9rem;
 }
-
-.story-spinner {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 3px solid var(--border);
-  border-top-color: var(--violet);
-  animation: story-spin 0.7s linear infinite;
-  flex-shrink: 0;
-}
-
-@keyframes story-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* 3D-Druck-Shop-Karte (Startseite): Bild diagonal geteilt, links oben normal mit Eddie, rechts unten Halloween */
-.shop-promo-card {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, #2b1a0f, #4a2c1a);
-  color: #fff;
-  border: none;
-  overflow: visible;
-}
-.shop-promo-card .card-glow { display: none; }
-.shop-promo-card .eyebrow-small { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #ffcf8a; font-weight: 700; margin-bottom: 6px; }
-.shop-promo-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
-.shop-promo-card p { margin: 0 0 14px; color: #e8d8c8; font-size: 0.88rem; line-height: 1.4; }
-.shop-promo-card .pill-btn { background: linear-gradient(135deg, #ff9f1c, #f2542d); }
-.shop-promo-bild {
-  position: relative; overflow: hidden; container-type: inline-size;
-  width: calc(100% + 32px); margin: -16px -16px 14px; aspect-ratio: 900 / 500; border-radius: 24px 24px 0 0;
-  background: radial-gradient(circle at 25% 30%, #ffb347 0%, #f2542d 42%, #7a2e12 100%);
-}
-.shop-promo-neu {
-  position: absolute; z-index: 5; top: -9%; right: -3%; width: 58%; height: auto; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
-  animation: shop-neu-puls 3s ease-in-out infinite;
-}
-@keyframes shop-neu-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-@media (prefers-reduced-motion: reduce) { .shop-promo-neu { animation: none; } }
-.shop-promo-halloween {
-  position: absolute; inset: 0; z-index: 1; overflow: hidden;
-  clip-path: polygon(64% 0, 100% 0, 100% 100%, 26% 100%);
-  background: radial-gradient(90% 90% at 85% 100%, rgba(255, 138, 31, 0.42) 0%, transparent 62%), radial-gradient(80% 80% at 100% 0%, rgba(124, 58, 190, 0.55) 0%, transparent 65%), linear-gradient(160deg, #2c1745 0%, #170c26 100%);
-}
-.shop-promo-halloween svg { position: absolute; display: block; }
-.spw-netz { width: 24cqw; height: 24cqw; opacity: 0.5; }
-.spw-netz--tr { right: 0; top: 0; transform: scaleX(-1); }
-.spw-netz--br { right: 0; bottom: 0; width: 18cqw; height: 18cqw; opacity: 0.32; transform: rotate(180deg); }
-.spw-bat { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
-.spw-bat--1 { left: 68%; top: 12%; width: 8cqw; height: auto; }
-.spw-bat--2 { left: 77%; top: 32%; width: 5.5cqw; height: auto; opacity: 0.85; }
-.spw-geist { left: 61%; top: 44%; width: 8cqw; height: auto; opacity: 0.92; filter: drop-shadow(0 0 12px rgba(244, 236, 255, 0.45)); }
-.spw-kuerbis { filter: drop-shadow(0 0 16px rgba(255, 138, 31, 0.55)); height: auto; }
-.spw-kuerbis--1 { right: 5%; bottom: 7%; width: 24cqw; }
-.spw-kuerbis--2 { left: 49%; bottom: 3%; width: 12cqw; }
-.shop-promo-hallotext {
-  position: absolute; left: 70%; top: 43%; font-size: 3.6cqw; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
-  color: #ffb066; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); transform: rotate(0deg);
-}
-/* helle Trennlinie entlang der Diagonale */
-.shop-promo-bild::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: rgba(255, 248, 234, 0.92);
-  clip-path: polygon(63.3% 0, 64.7% 0, 26.7% 100%, 25.3% 100%);
-}
-.shop-promo-titel {
-  position: absolute; left: 5%; top: 8%; z-index: 3;
-  font-size: 6.6cqw; line-height: 1; font-weight: 800; letter-spacing: -0.01em;
-  color: #fff8ea; text-shadow: 0 3px 0 rgba(107, 45, 18, 0.55), 0 8px 18px rgba(0, 0, 0, 0.35);
-}
-.shop-promo-eddie { position: absolute; left: 3%; bottom: -4%; height: 74%; width: auto; z-index: 3; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
-
-/* ---------- Weihnachtskachel (Startseite, Coming soon): Präfix spc-, Halloween-Klassen (spw-/shop-promo-) bleiben ---------- */
-.spc {
-  min-width: 0; grid-column: 1 / -1; background: #172f3d; color: #fff4e0; border: none; overflow: visible; position: relative;
-  box-shadow: 0 1px 0 rgba(255,244,224,.06) inset, 0 10px 24px rgba(0,0,0,.35), 0 24px 48px -12px rgba(240,187,85,.10);
-  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-.spc .card-glow { display: none; }
-.spc:focus-visible { outline: 3px solid #fff4e0; outline-offset: 3px; }
-.spc:active { transform: scale(0.98); transition-duration: 120ms; }
-@media (hover: hover) and (pointer: fine) {
-  .spc:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 16px 32px rgba(0,0,0,.4), 0 36px 72px -16px rgba(240,187,85,.18); }
-  .spc:hover .spc-btn span, .spc:hover .spc-btn { --pfeil: 3px; }
-}
-.spc .eyebrow-small { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: #ffd27a; font-weight: 700; margin-bottom: 6px; }
-.spc h3 { margin: 0 0 6px; font-size: 1.15rem; }
-.spc p { margin: 0 0 14px; color: #dfe6ea; font-size: 0.9rem; line-height: 1.45; }
-.spc .pill-btn, .spc-schlicht .pill-btn { background: #f0bb55; color: #2e1c0f; min-height: 44px; }
-.spc-bild {
-  position: relative; overflow: hidden; container-type: inline-size; width: calc(100% + 32px); margin: -16px -16px 14px;
-  aspect-ratio: 900 / 500; border-radius: 24px 24px 0 0; background: linear-gradient(180deg, #0f1f2a 0%, #1f3b4a 100%);
-}
-.spc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
-.spc-sled { position: absolute; right: 4%; bottom: 13%; width: 58%; height: auto; z-index: 1; }
-.spc-bg-vorn { z-index: 2; -webkit-mask-image: linear-gradient(to top, #000 0, #000 11%, transparent 20%); mask-image: linear-gradient(to top, #000 0, #000 11%, transparent 20%); }
-.spc-dunkel { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(100deg, rgba(8, 20, 30, 0.72) 0, rgba(8, 20, 30, 0.35) 42%, rgba(8, 20, 30, 0) 62%); }
-.spc-titel {
-  position: absolute; left: 5%; top: 50%; z-index: 4; font-size: 5.2cqw; line-height: 1.04; font-weight: 800; letter-spacing: -0.01em;
-  color: #fff4e0; text-shadow: 0 2px 10px rgba(0,0,0,.45);
-}
-.spc-flocke {
-  position: absolute; top: 0; z-index: 3; pointer-events: none; opacity: .85; animation: spc-fall 11s linear infinite;
-  background: url("/shop/weihnachten/flocken-atlas.webp") calc(var(--k, 0) * 100% / 7) 0 / 800% 200% no-repeat;
-}
-@keyframes spc-fall { from { transform: translate(0, -10%); } 50% { transform: translate(8px, 520%); } to { transform: translate(-4px, 1050%); } }
-@media (prefers-reduced-motion: reduce) {
-  .spc, .spc * { animation: none !important; transition-duration: 0.01ms !important; }
-  .spc-flocke { display: none; }
-}
-
-/* Weihnachtliches Coming-soon-Siegel (Schleifenband, Cranberry + Gold), geteilt von Startseiten-Kachel und Shop-Kachel */
-.wn-siegel-wrap { position: absolute; z-index: 6; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); transform: rotate(-3deg); pointer-events: none; }
-.wn-siegel {
-  position: relative; display: inline-flex; align-items: center; gap: 0.5em; overflow: hidden; isolation: isolate;
-  padding: 0.5em 1.5em 0.55em; font-family: var(--wn-serif, "Fraunces", Georgia, serif); font-style: italic; font-weight: 600;
-  font-size: clamp(16px, 5.2cqw, 28px); line-height: 1.1; color: #fff4e0; background: #f0bb55; white-space: nowrap;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%);
-}
-.wn-siegel::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: #a3202a; clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%); }
-.wn-siegel-stern { flex: none; width: 0.7em; height: 0.7em; color: #f0bb55; }
-.wn-siegel-text { text-shadow: 0 1px 0 rgba(60, 0, 8, 0.5); }
-.wn-siegel::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none;
-  background: linear-gradient(105deg, rgba(255, 244, 214, 0) 0%, rgba(255, 244, 214, 0.55) 50%, rgba(255, 244, 214, 0) 100%);
-  transform: translateX(-130%) skewX(-18deg); animation: wn-glanz 5s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite;
-}
-@keyframes wn-glanz { 0% { transform: translateX(-130%) skewX(-18deg); } 30%, 100% { transform: translateX(330%) skewX(-18deg); } }
-@media (prefers-reduced-motion: reduce) { .wn-siegel::after { animation: none; opacity: 0; } }
-.spc-siegel { left: 3.5%; top: 6%; }
-
-/* Startseiten-Kachel: weiche Bokeh-Lichter und Mond-Glow statt Lichterkette */
-.spc-bokeh { -webkit-mask-image: radial-gradient(ellipse 60% 60% at 55% 45%, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse 60% 60% at 55% 45%, #000 30%, transparent 78%); position: absolute; z-index: 2; right: -6%; top: -6%; width: 78%; height: auto; opacity: 0.55; mix-blend-mode: screen; pointer-events: none; animation: spc-bokeh 9s ease-in-out infinite alternate; }
-.spc-mondglow { position: absolute; z-index: 2; left: 20%; top: 2%; width: 28%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(246, 234, 208, 0.38) 0, rgba(246, 234, 208, 0) 68%); animation: spc-glow 7s ease-in-out infinite alternate; }
-@keyframes spc-bokeh { from { opacity: 0.4; transform: translateY(0); } to { opacity: 0.7; transform: translateY(6px); } }
-@keyframes spc-glow { from { opacity: 0.6; transform: scale(0.96); } to { opacity: 1; transform: scale(1.06); } }
-@media (prefers-reduced-motion: reduce) { .spc-bokeh, .spc-mondglow { animation: none; } }
-/* Startseiten-Kachel: Weihnachtshälfte "Coming soon" (rechts unten, diagonal geteilt wie zuvor Halloween) */
-/* Startseiten-Kachel: Weihnachtshälfte "Coming soon" (rechts unten, diagonal geteilt wie zuvor Halloween). Bilder: public/shop/weihnachten */
-.shop-promo-wn {
-  position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #0f1f2a;
-  clip-path: polygon(64% 0, 100% 0, 100% 100%, 26% 100%);
-}
-.shop-promo-wn-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; display: block; }
-.shop-promo-wn-santa { position: absolute; right: 2%; bottom: 9%; width: 34%; height: auto; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)); }
-.shop-promo-wn-dunkel { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(100deg, rgba(8, 20, 30, 0.7) 0, rgba(8, 20, 30, 0.25) 50%, rgba(8, 20, 30, 0) 70%); }
-.shop-promo-wn-bokeh { position: absolute; z-index: 2; right: -6%; top: -8%; width: 60%; height: auto; opacity: 0.55; mix-blend-mode: screen; pointer-events: none; }
-.spc-flocke {
-  position: absolute; top: 0; z-index: 3; pointer-events: none; opacity: .85; animation: spc-fall 11s linear infinite;
-  background: url("/shop/weihnachten/flocken-atlas.webp") calc(var(--k, 0) * 100% / 7) 0 / 800% 200% no-repeat;
-}
-@keyframes spc-fall { from { transform: translate(0, -10%); } 50% { transform: translate(8px, 520%); } to { transform: translate(-4px, 1050%); } }
-@media (prefers-reduced-motion: reduce) { .spc-flocke { display: none; } }
-.shop-promo-wntext {
-  position: absolute; left: 67%; top: 28%; z-index: 4; font-size: 3.3cqw; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
-  color: #fff4e0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-}
-.shop-promo-wn-siegel { left: 66%; top: 42%; }
-/* Weihnachtliches Coming-soon-Siegel (Schleifenband, Cranberry + Gold) */
-.wn-siegel-wrap { position: absolute; z-index: 6; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); transform: rotate(-3deg); pointer-events: none; }
-.wn-siegel {
-  position: relative; display: inline-flex; align-items: center; gap: 0.5em; overflow: hidden; isolation: isolate;
-  padding: 0.5em 1.5em 0.55em; font-family: Georgia, serif; font-style: italic; font-weight: 600;
-  font-size: clamp(10px, 3.2cqw, 24px); line-height: 1.1; color: #fff4e0; background: #f0bb55; white-space: nowrap;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%);
-}
-.wn-siegel::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: #a3202a; clip-path: polygon(0 0, 100% 0, calc(100% - 0.7em) 50%, 100% 100%, 0 100%, 0.7em 50%); }
-.wn-siegel-stern { flex: none; width: 0.7em; height: 0.7em; color: #f0bb55; }
-.wn-siegel-text { text-shadow: 0 1px 0 rgba(60, 0, 8, 0.5); }
-.wn-siegel::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none;
-  background: linear-gradient(105deg, rgba(255, 244, 214, 0) 0%, rgba(255, 244, 214, 0.55) 50%, rgba(255, 244, 214, 0) 100%);
-  transform: translateX(-130%) skewX(-18deg); animation: wn-glanz 5s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite;
-}
-@keyframes wn-glanz { 0% { transform: translateX(-130%) skewX(-18deg); } 30%, 100% { transform: translateX(330%) skewX(-18deg); } }
-@media (prefers-reduced-motion: reduce) { .wn-siegel::after { animation: none; opacity: 0; } }
-/* Aktions-Banner (Alex' Bild) als eigener Streifen in der Startseiten-Kachel */
-img.spc-banner { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; aspect-ratio: 1600 / 535; border-radius: 12px; margin: 0 0 14px; }
-.spc-aktion-bild { display: block; width: calc(100% + 32px); max-width: none; height: auto; margin: -16px -16px 14px; border-radius: 24px 24px 0 0; }
-
-/* Aktionsbanner Startseite (components/ShopAktionsBanner.tsx) */
-.shop-aktion-start { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-decoration: none; color: inherit; background: linear-gradient(135deg, #2e1c0f, #4a2b12); border-color: #f0bb55; }
-.shop-aktion-start .sas-gross { flex: none; font-size: 28px; font-weight: 800; line-height: 1; color: #f0bb55; letter-spacing: -.02em; }
-.shop-aktion-start .sas-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: #fbf3e4; font-size: 13px; line-height: 1.35; }
-.shop-aktion-start .sas-text strong { font-size: 16px; }
-.shop-aktion-start .sas-code { letter-spacing: .05em; color: #f0bb55; }
-.shop-aktion-start .sas-pfeil { flex: none; margin-left: auto; font-weight: 700; color: #2e1c0f; background: #f0bb55; border-radius: 999px; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
-@media (max-width: 520px) { .shop-aktion-start { flex-wrap: wrap; } .shop-aktion-start .sas-pfeil { margin-left: 0; } }

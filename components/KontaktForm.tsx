@@ -71,7 +71,7 @@ export default function KontaktForm() {
 
       <p className="gruss-hinweis" style={{ fontSize: "0.875rem", margin: 0 }}>
         Hinweise zur Verarbeitung deiner Angaben findest du in der{" "}
-        <Link href="/datenschutz#kontaktformular">Datenschutzerklärung, Abschnitt 9</Link>.
+        <Link href="/datenschutz#kontaktformular">Datenschutzerklärung, Abschnitt 5</Link>.
       </p>
 
       <button

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { alexMailFreigabe, alexMailErstattungOffen, fristText, wunschtextKurzliste } from "@/lib/shop/server/freigabe-texte";
 import { alexMail, alexMailWiderruf } from "@/lib/shop/server/vorlagen";
-import { htmlKontakt, htmlGrussAnfrage } from "@/lib/shop/server/mail-alex";
+import { htmlKontakt } from "@/lib/shop/server/mail-alex";
 import { bremseZuruecksetzen, erzeugeBenachrichtiger } from "@/lib/shop/server/benachrichtigung";
 import { testEnv } from "./mocks";
 
@@ -45,8 +45,6 @@ test("Weitere Alex-Mails: Betreff/Text unveraendert, HTML escaped, keine Kundend
   assert.ok(e.html.includes("PayPal") && e.text.includes("Bitte in PayPal erstatten."));
   const k = htmlKontakt("<i>Name</i>", "a@b.de", "Zeile1\n<script>x</script>");
   assert.ok(!k.includes("<script>") && !k.includes("<i>Name</i>") && k.includes("Zeile1<br>"));
-  const g = htmlGrussAnfrage({ anlass: "Geburtstag", variante: "a", textart: "-", name: "<b>x</b>", kontakt: "k", nachricht: "&" });
-  assert.ok(!g.includes("<b>x</b>") && g.includes("&amp;"));
 });
 
 test("Notifier.mailAlex: sendet multipart (text + html) mit Logo-CID; ohne html wie bisher nur Text", async () => {
