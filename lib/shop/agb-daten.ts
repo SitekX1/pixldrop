@@ -25,7 +25,6 @@ return [
     "(2) Der Shop richtet sich ausschließlich an Verbraucherinnen und Verbraucher (§ 13 BGB). Bestellungen zu gewerblichen oder selbstständigen beruflichen Zwecken sind im Shop nicht vorgesehen; bitte stelle sie als individuelle Anfrage (Ziffer 10), hierfür gilt ein gesondertes Angebot.",
     "(3) Lieferungen erfolgen **nur innerhalb Deutschlands**.",
     "(4) Abweichende Bedingungen von dir gelten nicht, auch wenn ich ihnen nicht ausdrücklich widerspreche.",
-    "(5) Für personalisierte Grußvideos gelten nicht diese Bedingungen, sondern die gesonderten Bedingungen unter pixldrop.de/agb.",
   ] },
   { titel: "2. Produkte und Beschaffenheit", a: [
     "(1) Ich biete Dekorations- und Gebrauchsgegenstände aus Kunststoff (PLA bzw. PETG, je nach Artikelseite) an, die im Schmelzschichtverfahren (FDM) gedruckt werden. Die genauen Eigenschaften (Material, Farbe, Verwendung sowie Maße, soweit auf der Artikelseite angegeben) stehen auf der jeweiligen Artikelseite; sie sind die vereinbarte Beschaffenheit.",

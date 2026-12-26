@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   title: { default: "3D-Druck — PixlDrop", template: "%s — 3D-Druck, PixlDrop" },
   description: "Untersetzer, Deko und Individuelles aus dem 3D-Drucker.",
   robots: LIVE ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
-  openGraph: null,
-  twitter: null,
 };
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {

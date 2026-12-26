@@ -16,6 +16,8 @@ import { holeEinstellungen } from "@/lib/shop/server/einstellungen";
 
 // Saison-Status und Aktion hängen vom Datum ab: pro Anfrage auswerten, nicht beim Build einfrieren.
 export const dynamic = "force-dynamic";
+// "/" (Rewrite) und "/3d-druck" liefern dieselbe Seite: Hauptadresse ist die Startseite.
+export const metadata = { alternates: { canonical: "https://pixldrop.de" } };
 
 // Später ins Weihnachtssortiment aufgenommene Artikel (Alex 06.11.): hinter den Weihnachtsartikeln.
 const NACHTRAG = new Set(["kuerbis-teelichthalter", "design-kuerbis"]);

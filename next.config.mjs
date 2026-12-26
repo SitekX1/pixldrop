@@ -13,6 +13,12 @@ const nextConfig = {
       { source: "/tiktok", destination: "/3d-druck?quelle=tiktok", permanent: false },
       { source: "/insta", destination: "/3d-druck?quelle=instagram", permanent: false },
       { source: "/shop", destination: "/3d-druck?quelle=kurzlink", permanent: false },
+      // Entfernte Bereiche (Spiel, Statistik, Grußvideo, alte Grußvideo-AGB) leiten zum Shop.
+      { source: "/pixlgame/:path*", destination: "/", permanent: true },
+      { source: "/stats", destination: "/", permanent: true },
+      { source: "/gruss/:path*", destination: "/", permanent: true },
+      { source: "/agb", destination: "/3d-druck/agb", permanent: true },
+      { source: "/widerrufsrecht", destination: "/3d-druck/widerruf", permanent: true },
     ];
   },
   async headers() {

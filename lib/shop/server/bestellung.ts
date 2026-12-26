@@ -44,7 +44,7 @@ export interface Antwort {
   body: Record<string, unknown>;
 }
 
-const AGB_VERSION = "2026-12-19";
+const AGB_VERSION = "2026-12-26";
 
 function obj(v: unknown): Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
